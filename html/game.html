@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/game.js" defer></script>
+    <title>Memory play</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            background-color: black;
+            font-family: monospace;
+        }
+
+        .main{
+            width: 55vw;
+            height: 85vh;
+            display: grid;
+            grid-template-columns: repeat(6, 8vw);
+            grid-auto-rows: 8vw;
+            gap: 1vh;
+            justify-content: center;
+            align-content: start;
+            margin: 5vh auto;
+            position: relative;
+        }
+
+        .card{
+            width: 8vw;
+            height: 8vw;
+            background-color: transparent;
+            margin: 0;
+            transition: background-image 0.3s;
+            background-image: url("../img/logo.png");
+            background-size: cover;
+            background-position: center;
+            border-radius: 0.8vh;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+
+        .newPlay{
+            width: 10vw;
+            height: 5vh;
+            background-color: rgb(0,20,71);
+            display: flex;
+            justify-self: center;
+            color: rgb(254, 180, 1);
+            font-size: 2rem;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2vh;
+            border: none;
+        }
+        .animation{         
+            width: 60vw;
+            height: 70vh;
+            position: absolute;
+            display: flex;
+            justify-self: center;
+            background-image: url("../img/winanimation.gif");
+            background-size: cover;
+            display: none;
+        }
+        .upPage{
+            display: flex;
+            flex-direction: row;
+            width: 60vw;
+            height: 6vh;
+            margin-top: 5vh;
+            justify-self: center;
+        }
+        .check{
+            height: 6vh;
+            width: 15vw;
+            display: flex;
+            flex-direction: row;
+            margin-right: 10vw;
+        }
+        .text{
+            width: 12vw;
+            font-size: 1.7rem;
+            align-content: center;
+            color: rgb(238,85,44);
+        }
+        .num{
+            width: 2vw;
+            align-content: center;
+            font-size: 1.7rem;
+            color: rgb(238,85,44);
+        }
+        .timer{
+            height: 6vh;
+            width: 10vw;
+            display: flex;
+            flex-direction: row;
+            margin-right: 2vw;
+        }
+        .time{
+            width: 2vw;
+            align-content: center;
+            font-size: 1.7rem;
+            color: rgb(238,85,44);
+        }
+        .hint{
+            width: 10vw;
+            height: 5vh;
+            background-color: rgb(0,20,71);
+            color: rgb(254, 180, 1);
+            border: none;
+            border-radius: 1vh;
+            font-size: 1.5rem;
+            margin-right: 2vw;
+        }
+        .loby{
+            width: 7vw;
+            height: 5vh;
+            position: absolute;
+            left: 2vw;
+            bottom: 6vh;
+            border-radius: 2vh;
+            text-align: center;
+            font-size: 1.9rem;
+            background-color: rgb(0,20,71);
+            color: rgb(254, 180, 1);
+            border: none;
+        }
+        .difficulty{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 2vh;
+        }
+        .difficulty h2{
+            color: white;
+            font-size: 2rem;
+        }
+        .diff-btn{
+            margin: 1vh;
+            padding: 1vh 2vw;
+            background-color: rgb(0,20,71);
+            color: rgb(254, 180, 1);
+            border: none;
+            border-radius: 1vh;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .diff-btn:hover{
+            background-color: rgb(254, 180, 1);
+            color: rgb(0,20,71);
+        }
+    </style>
+</head>
+<body>
+    <div class="upPage">
+        <div class="check">
+            <div class="text">num of checks:</div>  
+            <div class="num">0</div>          
+        </div>
+        <div class="timer">
+            <div class="text">Time:</div>
+            <div class="time">0</div>s
+        </div>
+        <button class="hint">Hint (3 left)</button>
+        <button class="newPlay">New play</button>
+    </div>
+    <div class="difficulty">
+        <h2>Select Difficulty</h2>
+        <button class="diff-btn" data-diff="easy">Easy (4x4)</button>
+        <button class="diff-btn" data-diff="medium">Medium (6x4)</button>
+        <button class="diff-btn" data-diff="hard">Hard (8x4)</button>
+    </div>
+    <div class="main">
+        <div class="animation"></div>
+        <!-- Cards will be generated dynamically -->
+    </div>  
+    <button class="loby">Loby</button>
+</body>
+</html>

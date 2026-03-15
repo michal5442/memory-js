@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/loby.js"></script>
+    <title>Loby</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+        .box{
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: url(../img/enter.jpg);
+            background-size: cover;
+        }
+        .title{
+            width: 100vw;
+            height: 16vh;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+        .log{
+            width: 15vw;
+            height: 15vh;
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+        .welcome{
+            height: 10vh;
+            width: 10vw;
+            font-size: 2.9rem;
+            display: flex;
+            align-items: center;
+            margin-left: 45vw;
+            color: rgb(189, 36, 197);
+        }
+        .games{
+            width: 80vw;
+            height: 58vh;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .game{
+            position: relative;
+            width: 22vw;
+            height: 20vh;
+        }
+        img{
+            width: 22vw;
+            height: 20vh;
+            border-radius: 1vh;
+        }
+        .in{
+            width: 22vw;
+            height: 20vh;
+            position: absolute;
+            background-color: rgb(189, 36, 197);
+            border-radius: 1vh;
+            display: none;
+            top: 0;
+            left: 0;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .game:hover{  
+            .in{
+                display: block;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }       
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="title">
+            <div class="welcome">welcome</div>
+            <div class="log"><a href="enter.html">Log out</a></div>
+        </div>
+        <div class="games">
+            <div class="game"><img src="../img/game1.jfif"><div class="in">coming soon</div></div>
+            <div class="game"><img src="../img/game2.jfif"><div class="in">coming soon</div></div>
+            <div class="game"><img src="../img/game3.jfif"><div class="in">coming soon</div></div>
+            <div class="game"><a href="game.html"><img src="../img/logo.png" alt=""><div class="in m">Memory Game</div></a></div>
+            <div class="game"><img src="../img/game4.jfif"><div class="in">coming soon</div></div>
+            <div class="game"><img src="../img/game5.jfif"><div class="in">coming soon</div></div>
+        </div>    
+    </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/enter.js" defer></script>
+    <title>Enter</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+
+        .box{
+            width: 100vw;
+            height: 100vh;
+            background-image: url(../img/enter.jpg);
+            background-size: cover;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .register{
+            width: 20vw;
+            height: 32vh;
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(217, 217, 224, 0.4);
+            align-items:start;
+            border-top: solid 5px rgb(61, 8, 110);
+            border-bottom-left-radius: 2vh;
+            border-bottom-right-radius: 2vh;
+            position: absolute;
+            top: 30vh;
+        }
+
+        .title{
+            margin-top: 2.8vh;
+            font-size: 1.5rem;
+            align-items: start;
+            margin-left: 3vh;
+            margin-bottom: 2vh;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            margin-left: 3vh;
+        }
+
+        input{
+            margin: 1vh;
+            background-color: white;
+            border: none;
+            padding: 0.2vh;
+            height: 2.5vh;
+        }
+
+        button{
+            margin-top: 1vh;
+            width: 5vw;
+            height: 2vh; 
+            /* background-color: black; */
+            border: none;
+            border-radius: 2vh;
+            /* color: white; */
+            margin-left: 1vh;
+        }  
+
+
+    .change{
+        margin: 3vh;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="box">
+            <div class="register">
+                <div class="title">Enter</div>
+                <form action="loby.html">
+                    <input type="email" name="email" id="email" placeholder="email">
+                    <input type="password" name="password" id="password" placeholder="password">
+                    <button>send</button>
+                </form>
+                <div class="change">you didn't register? <a href="register.html">enter here</a></div>
+            </div>
+    </div>
+</body>
+</html>
